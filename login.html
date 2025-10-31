@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --brand: #0d6efd;
+        --brand-600: #0b5ed7;
+        --border: #e5e7eb;
+        --ring: rgba(13, 110, 253, 0.35);
+        --shadow: rgba(2, 6, 23, 0.06);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+      }
+      .page { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 100vh; }
+      @media (max-width: 980px) { .page { grid-template-columns: 1fr; } .promo { display:none; } }
+
+      /* Left */
+      .login { display:flex; align-items:center; justify-content:center; padding:28px 18px; }
+      .login-inner { width:340px; }
+      .brand { margin: 0 0 18px; font-weight:700; letter-spacing:0.3px; color:#9aa3af; }
+      .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 10px 30px var(--shadow); }
+      .panel h2 { margin:0 0 10px; font-size:18px; }
+      .field { display:grid; gap:6px; margin:10px 0; }
+      .field-rel { position:relative; }
+      .input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); outline:none; background:#fff; color:var(--text); }
+      .input:focus { border-color:var(--brand); box-shadow:0 0 0 4px var(--ring); }
+      .toggle-psw { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:transparent; border:0; color:var(--brand); font-size:12px; cursor:pointer; padding:2px 4px; }
+      .error { color:#ef4444; font-size:12px; min-height:14px; }
+      .actions { display:flex; align-items:center; justify-content:space-between; margin:10px 0; }
+      .remember { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+      .link { color:var(--brand); font-size:13px; }
+      .btn { width:100%; padding:10px 12px; border:0; border-radius:8px; background:var(--brand); color:#fff; font-weight:600; cursor:pointer; }
+      .btn:hover { background:var(--brand-600); }
+      .helper { text-align:center; margin:12px 0 0; font-size:13px; color:var(--muted); }
+      .helper a { color:var(--brand); }
+
+      /* Right */
+      .promo { position:relative; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:28px; }
+      .promo-bg { position:absolute; inset:0; background: radial-gradient(900px 420px at 80% 0%, rgba(13,110,253,0.08), transparent 60%), linear-gradient(140deg, #f7fbff 0%, #ffffff 30%, #f7fbff 100%); }
+      .promo-inner { position:relative; z-index:1; display:grid; grid-template-columns: 1.1fr 1fr; align-items:center; gap:10px; max-width:960px; width:100%; }
+      .headline { margin:0 0 8px; font-size:clamp(22px,3.4vw,30px); line-height:1.15; }
+      .desc { margin:0; color:var(--muted); max-width:520px; }
+      .visual { position:relative; height:320px; display:grid; place-items:center; }
+      .blob { position:absolute; width:280px; height:280px; border-radius:999px; background:#0d6efd; }
+      .card { position:absolute; left:-12px; bottom:10px; background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px 12px; box-shadow:0 14px 40px var(--shadow); font-size:14px; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="login">
+        <div class="login-inner">
+          <div class="brand">Your Company</div>
+          <form class="panel" id="login-form" aria-labelledby="login-title" novalidate>
+            <h2 id="login-title">Login</h2>
+            <label class="sr-only" for="user">Username</label>
+            <div class="field">
+              <input class="input" id="user" name="user" type="text" placeholder="Username" required autocomplete="username" />
+              <div class="error" id="user-error" aria-live="polite"></div>
+            </div>
+            <label class="sr-only" for="pass">Password</label>
+            <div class="field field-rel">
+              <input class="input" id="pass" name="pass" type="password" placeholder="Password" required autocomplete="current-password" />
+              <button class="toggle-psw" type="button" aria-controls="pass" aria-label="Show password">Show</button>
+              <div class="error" id="pass-error" aria-live="polite"></div>
+            </div>
+            <button class="btn" type="submit">Login</button>
+            <div class="actions">
+              <label class="remember"><input type="checkbox" /> Remember Me</label>
+              <a class="link" href="#">Forgot Password?</a>
+            </div>
+          </form>
+          <div class="helper">Don't have an account? <a href="#">Sign up</a></div>
+        </div>
+      </section>
+
+      <section class="promo">
+        <div class="promo-bg"></div>
+        <div class="promo-inner">
+          <div>
+            <h1 class="headline">Manage all your customers<br/>data in one place</h1>
+            <p class="desc">Centralize customer data, streamline communication, and support growth with a modern dashboard.</p>
+          </div>
+          <div class="visual">
+            <div class="blob"></div>
+            <div class="card">A1 Steel Traders — Khammam</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById('login-form');
+        const user = document.getElementById('user');
+        const pass = document.getElementById('pass');
+        const remember = form.querySelector('.remember input');
+        const userErr = document.getElementById('user-error');
+        const passErr = document.getElementById('pass-error');
+        const toggle = form.querySelector('.toggle-psw');
+
+        const savedUser = localStorage.getItem('login.username');
+        if (savedUser) { user.value = savedUser; remember.checked = true; }
+
+        toggle.addEventListener('click', function () {
+          const isHidden = pass.getAttribute('type') === 'password';
+          pass.setAttribute('type', isHidden ? 'text' : 'password');
+          this.textContent = isHidden ? 'Hide' : 'Show';
+          this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let valid = true; userErr.textContent=''; passErr.textContent='';
+          if (!user.value.trim()) { userErr.textContent = 'Please enter your username.'; valid = false; }
+          if (!pass.value) { passErr.textContent = 'Please enter your password.'; valid = false; }
+          if (!valid) return;
+          if (remember.checked) { localStorage.setItem('login.username', user.value.trim()); } else { localStorage.removeItem('login.username'); }
+          alert('Logged in (demo). Connect to backend to proceed.');
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nagarjuna Steel — Login</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --brand: #0d6efd;
+        --brand-600: #0b5ed7;
+        --border: #e5e7eb;
+        --ring: rgba(13, 110, 253, 0.35);
+        --shadow: rgba(2, 6, 23, 0.06);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+      }
+      .page {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        min-height: 100vh;
+      }
+      @media (max-width: 980px) {
+        .page { grid-template-columns: 1fr; }
+        .promo { display: none; }
+      }
+
+      /* Left: Login */
+      .login {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 18px;
+        background: linear-gradient(180deg, #f7f9ff, transparent 18%), var(--bg);
+      }
+      .login-inner { width: 340px; }
+      .logo {
+        display: flex; align-items: center; gap: 10px;
+        margin-bottom: 18px; color: #9aa3af; font-weight: 700; letter-spacing: 0.3px;
+      }
+      .logo-mark {
+        width: 28px; height: 28px; border-radius: 8px; background: #e9eefb;
+        position: relative;
+      }
+      .logo-mark:before, .logo-mark:after {
+        content: ""; position: absolute; inset: 6px 8px; border: 2px solid #6b7280;
+        border-radius: 6px 6px 0 0; border-bottom: 0; transform-origin: bottom left;
+      }
+      .logo-mark:after { right: 8px; left: auto; transform-origin: bottom right; }
+
+      .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 10px 30px var(--shadow); }
+      .panel h2 { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: #1f2937; }
+
+      .field { display: grid; gap: 6px; margin: 10px 0; }
+      .field-rel { position: relative; }
+      .input {
+        width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+        outline: none; background: #fff; color: var(--text);
+      }
+      .input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--ring); }
+      .toggle-psw { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--brand); font-size: 12px; cursor: pointer; padding: 2px 4px; }
+      .error { color: #ef4444; font-size: 12px; min-height: 14px; }
+
+      .actions { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+      .remember { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+      .link { color: var(--brand); font-size: 13px; }
+
+      .btn { width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
+      .btn:hover { background: var(--brand-600); }
+
+      .helper { text-align: center; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+      .helper a { color: var(--brand); }
+
+      .footer { margin-top: 36px; text-align: center; color: #94a3b8; font-size: 12px; }
+
+      /* Right: Promo */
+      .promo {
+        position: relative; overflow: hidden; background: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        padding: 28px;
+      }
+      .promo-bg {
+        position: absolute; inset: 0; pointer-events: none;
+        background:
+          radial-gradient(900px 420px at 80% 0%, rgba(13,110,253,0.08), transparent 60%),
+          linear-gradient(140deg, #f7fbff 0%, #ffffff 30%, #f7fbff 100%);
+      }
+      .promo-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 10px; max-width: 960px; width: 100%; }
+      .headline { margin: 0 0 8px; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.15; }
+      .desc { margin: 0; color: var(--muted); max-width: 520px; }
+
+      .visual { position: relative; height: 320px; display: grid; place-items: center; }
+      .blob {
+        position: absolute; width: 280px; height: 280px; border-radius: 999px; background: #0d6efd; opacity: 1;
+      }
+      .person {
+        position: relative; width: 210px; height: 260px; border-radius: 12px; background: linear-gradient(180deg, #e2e8f0, #ffffff);
+        box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+        display: grid; place-items: center; overflow: hidden;
+      }
+      .person:after { content: ""; position: absolute; inset: 0; background:
+        linear-gradient(180deg, transparent, rgba(13,110,253,0.06)); }
+      .tie { width: 38px; height: 60px; background: #7c2d12; clip-path: polygon(50% 0, 70% 20%, 70% 80%, 50% 100%, 30% 80%, 30% 20%); opacity: 0.9; }
+
+      .shield { position: absolute; left: -6px; top: 84px; width: 54px; height: 54px; border-radius: 12px; background: radial-gradient(circle at 30% 30%, #34d399, #059669); box-shadow: 0 10px 26px rgba(4,120,87,0.35); border: 3px solid #064e3b; }
+      .shield:after { content: ""; position: absolute; inset: 10px; border-radius: 10px; border: 3px solid rgba(255,255,255,0.8); clip-path: polygon(50% 0, 90% 30%, 75% 100%, 25% 100%, 10% 30%); }
+
+      .chart {
+        position: absolute; right: -2px; bottom: 18px; width: 82px; height: 82px; border-radius: 999px; background: #eef2ff; border: 6px solid #c7d2fe;
+      }
+      .chart:after { content: ""; position: absolute; inset: -6px; border-radius: 999px; background: conic-gradient(#f59e0b 0 70deg, #e5e7eb 70deg 360deg); clip-path: polygon(50% 50%, 100% 50%, 100% 0); }
+
+      .card {
+        position: absolute; left: -12px; bottom: 10px; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; box-shadow: 0 14px 40px var(--shadow);
+        display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center;
+      }
+      .avatar { width: 32px; height: 32px; border-radius: 8px; background: #ffe4e6; display: grid; place-items: center; font-weight: 700; color: #ef4444; }
+      .card h4 { margin: 0; font-size: 14px; }
+      .meta { margin: 4px 0 0; display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; }
+
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="login">
+        <div class="login-inner">
+          <div class="logo" aria-label="Nagarjuna Steel">
+            <div class="logo-mark" aria-hidden="true"></div>
+            <span>NAGARJUNA<br/>STEEL</span>
+          </div>
+          <form class="panel" id="login-form" aria-labelledby="login-title" novalidate>
+            <h2 id="login-title">Login</h2>
+            <label class="sr-only" for="user">User Name</label>
+            <div class="field">
+              <input class="input" id="user" name="user" type="text" placeholder="Username" required autocomplete="username" />
+              <div class="error" id="user-error" aria-live="polite"></div>
+            </div>
+            <label class="sr-only" for="pass">Password</label>
+            <div class="field field-rel">
+              <input class="input" id="pass" name="pass" type="password" placeholder="Password" required autocomplete="current-password" />
+              <button class="toggle-psw" type="button" aria-controls="pass" aria-label="Show password">Show</button>
+              <div class="error" id="pass-error" aria-live="polite"></div>
+            </div>
+            <button class="btn" type="submit">Login</button>
+            <div class="actions">
+              <label class="remember"><input type="checkbox" /> Remember Me</label>
+              <a class="link" href="#">Forgot Password?</a>
+            </div>
+          </form>
+          <div class="helper">Don't have an account? <a href="#">Sign up</a></div>
+          <div class="footer">©2024 Nagarjuna steel, Inc. All rights reserved</div>
+        </div>
+      </section>
+
+      <section class="promo">
+        <div class="promo-bg"></div>
+        <div class="promo-inner">
+          <div>
+            <h1 class="headline">Manage all you customers<br/>data in one place</h1>
+            <p class="desc">Centralize customer data effortlessly. Streamline communication, sales, and support for seamless growth.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="blob"></div>
+            <div class="person">
+              <div class="tie"></div>
+            </div>
+            <div class="shield"></div>
+            <div class="chart"></div>
+            <div class="card">
+              <div class="avatar">A1</div>
+              <div>
+                <h4>A1 Steel Traders</h4>
+                <div class="meta">
+                  <span>Khammam</span>
+                  <span>aisteeltraders@gmail.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+  </html>
+
+    <script>
+      (function () {
+        const form = document.getElementById('login-form');
+        const user = document.getElementById('user');
+        const pass = document.getElementById('pass');
+        const remember = form.querySelector('.remember input');
+        const userErr = document.getElementById('user-error');
+        const passErr = document.getElementById('pass-error');
+        const toggle = form.querySelector('.toggle-psw');
+
+        // Prefill username if remembered
+        const savedUser = localStorage.getItem('login.username');
+        if (savedUser) {
+          user.value = savedUser;
+          remember.checked = true;
+        }
+
+        toggle.addEventListener('click', function () {
+          const isHidden = pass.getAttribute('type') === 'password';
+          pass.setAttribute('type', isHidden ? 'text' : 'password');
+          this.textContent = isHidden ? 'Hide' : 'Show';
+          this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let valid = true;
+          userErr.textContent = '';
+          passErr.textContent = '';
+
+          if (!user.value.trim()) {
+            userErr.textContent = 'Please enter your username.';
+            valid = false;
+          }
+          if (!pass.value) {
+            passErr.textContent = 'Please enter your password.';
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          if (remember.checked) {
+            localStorage.setItem('login.username', user.value.trim());
+          } else {
+            localStorage.removeItem('login.username');
+          }
+
+          alert('Logged in successfully (demo). Hook up to your backend to proceed.');
+        });
+      })();
+    </script>

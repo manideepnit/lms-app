@@ -1,0 +1,75 @@
+Courses
+Full Stack (Full with Python / Full Stack with Java / MERN Stack)
+AI Masters
+DevOps
+Salesforce
+Data Science
+
+Fundamentals of IT (Information Technology) & AI (Artifical Intelligence)
+
+Fundamentals-2527 10 AM - Procedure which is followed by every org to build an App.
+
+Application
+
+    -> Application is a software program designed to do a task.
+
+        Myntra / Amazon / Flipkart - Ecommerce Applications
+
+        Net Banking - ICICI / HDFC / SBI - Banking Applications
+
+        Types of Applications
+        1. Desktop Applications
+        2. Web Applications
+        3. Mobile Applications
+
+        1. Desktop Applications
+
+            zoom / slack / Comet / Google Chrome
+
+            -> End user needs to install this type of application in device.
+
+            -> We need to learn few technologies.
+
+        2. Web Applications
+
+            -> A application is which working on top of browser, we call it as web application.
+
+            -> OS: MacOS / Windows
+
+            -> Browser - Chrome / Firefox / Edge / Safari / Comet
+
+            -> No installation is required.
+
+            -> Can access account from any device.
+
+            -> Internet is mandatory to run this application.
+
+            -> Web appplications are deployed in Cloud Server to make available over the internet.
+
+        3. Mobile applications
+
+            -> OS: Andriod / IOS
+
+            -> A app which is running on mobile device is called mobile application.
+
+            -> Installation - Play Store / App Store
+
+            -> Whatsapp / Google Docs
+
+Static - Content which remains same over the time.
+
+Dynamic - Content might change over the time.
+
+-> Most of the will have Dynamic Content.
+
+    Static - Website
+
+    Static + Dynamic - Web Application
+
+-> Three layers
+
+-> Frontend layer
+-> Backend layer
+-> Database layer
+
+

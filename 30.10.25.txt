@@ -1,0 +1,39 @@
+Version Control System (GIT) - Global Information Tracker
+
+-> Link to download for windows:
+
+    https://git-scm.com/install/windows
+
+-> Command Prompt (Windows) / Terminal (Mac) (Command line interface)
+
+-> Code - IDEs (Integrated Development Environment)
+
+    IDE - Text Editor + Preinstalled Tools - Developing Application
+
+    Visual Studio Code
+
+        -> Link to download vsc (https://code.visualstudio.com/download)
+
+    Cursor - Enabled with AI
+
+        -> Link to download cursor (https://cursor.com/download)
+
+AI (Artifical Intelligence): It is simulation of Human Intelligence
+
+    Machine - Data (Information available over the internet) + Algorithm - AI
+
+    LLM - Large Language Model
+
+        Examples: Coding Agent
+
+            -> Claude-3.5.Sonnet - Strong reasoning, reliable coding help, safe tool use
+
+            -> grok-code-fast1 - X - Fast, code-focused replies; concise and pragmatic
+
+            -> GPT-4o - Multimodal (text/vision/audio); balanced quality, speed, and cost
+
+            -> GPT-5 - Advanced reasoning, long context, improved coding agent performance
+
+            -> gemini-2.5-flash - Google’s fast, lightweight multimodal model with low latency
+
+        Prompt -> LLM -> Output

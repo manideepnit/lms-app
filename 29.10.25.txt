@@ -1,0 +1,88 @@
+Sprint: It's a time duration of (1-4 Weeks) were every will work on their tasks.
+
+    Product: LMS Web Application - 6 Months
+
+        -> Features (Epics)
+
+            -> Tasks (User Stories)
+
+                -> Sub Tasks
+
+    -> Every Sprint will happen for 2 weeks.
+
+        6 Months - 12 Sprints
+        2 weeks - 1 Sprint
+
+
+    -> Requirements -> Design -> Coding -> Testing -> Deploy
+
+        2 Sprint
+
+            5 Sprint
+
+-> Job Roles
+
+    Development / Coding
+
+        Frontend Developer: HTML, CSS, Javascript, Typescript, Bootstrap, React Js
+
+        Backend Developer: Java / Python / Javascript
+
+        FullStack Developer: FE + BE + DB
+
+        SalesForce Developer / ServiceNow Developer
+
+-> Requirement: Build Web Application - LMS
+
+    Java / Python / Javascript  - Code - Application
+
+    -> Repository: It contains CODE + Images + Documents etc...
+
+    -> Using repositories we can seperate the code into multiple logical places.
+
+    -> Using repositories we can achieve code tracking
+
+        -> Code Tracking: Capture which developer, did what task
+
+                        Why tracking?
+
+                            -> Who did change?
+                            -> What change did they do?
+                            -> When the change was done?
+
+        -> We need repositories
+
+            -> Store CODE + Tracking
+
+        -> To create repositories, we are going to use GITHUB Platform
+
+        -> Repositories contain a project's files and version history
+
+            -> Version is a unqiue identify for a change: Commit Id
+
+                -> Commit helps
+
+                    -> Who did change?
+                    -> What change did they do?
+                    -> When the change was done?
+
+            -> Code (Version Control Systems)
+
+                -> Client: GIT (Global Information Tracker)
+                -> Server: Github / Gitlab / BitBucket / Azure Repos etc...
+
+            -> 4 Developers 
+
+                1 Team Lead - Code Review
+
+Link to download git:
+
+    For Mac:
+
+        https://git-scm.com/install/mac
+
+    For Windows:
+    
+        https://git-scm.com/install/windows
+
+        

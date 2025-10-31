@@ -1,0 +1,6 @@
+GIT (Global Information Tracker) - Store application source code + Tracking
+
+Client Server Architecture
+> Client: GIT
+> Server: Github
+
